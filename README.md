@@ -8,7 +8,7 @@ This project contains automated tests for:
 
 The goal is to provide a simple, readable and maintainable automation framework.
 
-Tech stack
+## Tech stack
 
 * Python 3.10+
 * Pytest
@@ -17,65 +17,82 @@ Tech stack
 * Locust
 * Chrome, Firefox
 
-Project structure
+## Project structure
 
+```
 insider_assignment/
-pages/        Page Object Model classes
-tests/        UI and API tests
-artifacts/    Screenshots on UI failures
-locustfile.py Load test scenario
-conftest.py   Pytest fixtures
-pytest.ini
-requirements.txt
-README.md
+  pages/          Page Object Model classes
+  tests/          UI and API tests
+  artifacts/      Screenshots on UI failures
+  locustfile.py   Load test scenario
+  conftest.py     Pytest fixtures
+  pytest.ini
+  requirements.txt
+  README.md
+```
 
-Setup
+## Setup
 
-1. Create virtual environment
+### 1. Create virtual environment
 
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
 
-2. Install dependencies
+### 2. Install dependencies
 
+```bash
 pip install -r requirements.txt
+```
 
-UI tests (Selenium)
+## UI tests (Selenium)
 
 Supported browsers: Chrome (default), Firefox
 
 Run with Chrome:
 
+```bash
 pytest -m ui --browser=chrome
+```
 
 Run with Firefox:
 
+```bash
 pytest -m ui --browser=firefox
+```
 
 Headless mode:
 
+```bash
 pytest -m ui --browser=chrome --headless
+```
 
-
-API tests (Swagger Petstore)
+## API tests (Swagger Petstore)
 
 API tests use the public Swagger Petstore API.
 
 Run API tests:
 
+```bash
 pytest -m api
+```
 
 Base URL (default):
-[https://petstore.swagger.io/v2](https://petstore.swagger.io/v2)
+
+```
+https://petstore.swagger.io/v2
+```
 
 Override via environment variable:
 
-export PETSTORE_BASE_URL=[https://petstore.swagger.io/v2](https://petstore.swagger.io/v2)
+```bash
+export PETSTORE_BASE_URL=https://petstore.swagger.io/v2
+```
 
+## Load testing (Locust)
 
-Load testing (Locust)
-
-Load testing is implemented for the search module of n11.com using Locust.
+Load testing is implemented for the search module of **n11.com** using Locust.
 
 Covered scenarios:
 
@@ -87,27 +104,35 @@ The assignment requirement specifies a single virtual user.
 
 Run load test (headless):
 
-locust -H [https://www.n11.com](https://www.n11.com) --headless -u 1 -r 1 -t 1m
+```bash
+locust -H https://www.n11.com --headless -u 1 -r 1 -t 1m
+```
 
 Parameters:
--u  number of users
--r  spawn rate
--t  test duration
+
+* `-u`  number of users
+* `-r`  spawn rate
+* `-t`  test duration
 
 Run with web UI:
 
-locust -H [https://www.n11.com](https://www.n11.com)
+```bash
+locust -H https://www.n11.com
+```
 
 Open in browser:
-[http://localhost:8089](http://localhost:8089)
 
-Production environment limitation:
+```
+http://localhost:8089
+```
 
-When running against n11.com production, HTTP 403 responses are returned.
+## Production environment limitation
+
+When running against **n11.com** production, HTTP `403` responses are returned.
 
 Reason:
 
-* Web Application Firewall
+* Web Application Firewall (WAF)
 * Bot and automation traffic protection
 
 This is expected for large production e-commerce systems.
@@ -120,21 +145,23 @@ In real projects, load tests are executed on:
 
 The scenario implementation is correct, but execution results are limited by production security controls.
 
+## Pytest markers
 
-Pytest markers
+* `ui`   Selenium UI tests
+* `api`  API tests
 
-ui   Selenium UI tests
-api  API tests
-
-
-Notes
+## Notes
 
 * Page Object Model is used for UI tests.
 * Explicit waits are preferred over static sleeps.
 * Selenium Manager is used for driver management.
 * Screenshots are captured on UI test failures.
+* If you have external pytest plugins that break discovery, run with:
 
+```bash
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 pytest -m ui --browser=chrome --headless
+```
 
-Author
+## Author
 
 Alize Dirik
