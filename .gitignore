@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtualenv
+.venv/
+
+# IDE
+.idea/
+
+# Mac
+.DS_Store
+
+# Test artifacts
+artifacts/
+
+# Pytest
+.pytest_cache/
